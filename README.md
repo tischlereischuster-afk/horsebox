@@ -139,6 +139,11 @@ dann dorthin hochladen, oder du lädst den Ordner selbst hoch.
 5. Eigene Domain (z. B. `pferde.deinname.de`): in Vercel unter **Settings → Domains**, danach
    `NEXT_PUBLIC_SITE_URL` anpassen und in Supabase unter **Authentication → URL Configuration** die
    Site URL eintragen.
+6. **Passwort vergessen:** In Supabase unter **Authentication → URL Configuration → Redirect URLs**
+   muss `https://horsebox.vercel.app/**` stehen (bzw. deine eigene Domain mit `/**`).
+   Empfohlen, damit der Link auch auf einem anderen Gerät funktioniert: unter
+   **Authentication → Emails → Reset Password** den Link in der Vorlage ersetzen durch
+   `{{ .SiteURL }}/passwort-neu?token_hash={{ .TokenHash }}&type=recovery`
 
 ### 5. Ausprobieren
 Pferd anlegen → Videos/Fotos reinziehen → „Per WhatsApp senden“ an dich selbst schicken →
