@@ -21,10 +21,14 @@ create table if not exists public.horses (
   price_info    text,                          -- z. B. "Preis auf Anfrage"
   rimondo_url  text,
   fn_url        text,                          -- FN / Abstammungs-Link
+  clipmyhorse_url text,                        -- ClipMyHorse.TV-Link
   is_public     boolean not null default true, -- false = Link funktioniert nicht
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now()
 );
+
+-- Für bestehende Datenbanken (Spalte kam später dazu)
+alter table public.horses add column if not exists clipmyhorse_url text;
 
 create index if not exists horses_owner_idx on public.horses(owner_id);
 

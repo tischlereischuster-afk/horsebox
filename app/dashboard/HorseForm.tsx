@@ -71,6 +71,10 @@ export default function HorseForm({ action, horse = {}, submitLabel }: Props) {
           <input id="fn_url" name="fn_url" type="text" inputMode="url" placeholder="https://…" defaultValue={f("fn_url")} />
         </div>
         <div>
+          <label htmlFor="clipmyhorse_url">Link zu ClipMyHorse.TV</label>
+          <input id="clipmyhorse_url" name="clipmyhorse_url" type="text" inputMode="url" placeholder="https://clipmyhorse.tv/…" defaultValue={f("clipmyhorse_url")} />
+        </div>
+        <div>
           <label htmlFor="price_info">Preis</label>
           <input id="price_info" name="price_info" placeholder="z. B. auf Anfrage" defaultValue={f("price_info")} />
         </div>

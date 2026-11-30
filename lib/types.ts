@@ -32,6 +32,7 @@ export type Horse = {
   price_info: string | null;
   rimondo_url: string | null;
   fn_url: string | null;
+  clipmyhorse_url: string | null;
   is_public: boolean;
   created_at: string;
 };
