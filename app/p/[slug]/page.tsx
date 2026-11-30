@@ -69,6 +69,7 @@ export default async function PublicHorsePage({ params }: Props) {
           <div className="row" style={{ marginTop: 12 }}>
             {horse.rimondo_url && <a className="btn secondary" href={horse.rimondo_url} target="_blank" rel="noreferrer">Bei Rimondo ansehen ↗</a>}
             {horse.fn_url && <a className="btn secondary" href={horse.fn_url} target="_blank" rel="noreferrer">Abstammung bei der FN ↗</a>}
+            {horse.clipmyhorse_url && <a className="btn secondary" href={horse.clipmyhorse_url} target="_blank" rel="noreferrer">Bei ClipMyHorse.TV ansehen ↗</a>}
             <DownloadAll urls={allDownloads} label="Alles herunterladen" />
           </div>
         </section>

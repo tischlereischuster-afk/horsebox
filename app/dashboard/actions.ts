@@ -36,8 +36,19 @@ function horseFields(fd: FormData) {
     price_info: text(fd, "price_info"),
     rimondo_url: url(fd, "rimondo_url"),
     fn_url: url(fd, "fn_url"),
+    clipmyhorse_url: url(fd, "clipmyhorse_url"),
     is_public: fd.get("is_public") === "on",
   };
+}
+
+// Solange die Spalte clipmyhorse_url in Supabase noch nicht angelegt ist,
+// trotzdem speichern (nur ohne ClipMyHorse-Link) statt mit Fehler abzubrechen.
+function missingClipMyHorseColumn(msg: string) {
+  return msg.includes("clipmyhorse_url");
+}
+function withoutClipMyHorse<T extends { clipmyhorse_url?: unknown }>(fields: T) {
+  const { clipmyhorse_url: _ignored, ...rest } = fields;
+  return rest;
 }
 
 async function requireUser() {
@@ -50,18 +61,21 @@ async function requireUser() {
 export async function createHorse(fd: FormData) {
   const { supabase, user } = await requireUser();
   const fields = horseFields(fd);
-  const { data, error } = await supabase
-    .from("horses")
-    .insert({ ...fields, owner_id: user.id, slug: makeSlug(fields.name) })
-    .select("id")
-    .single();
-  if (error) throw new Error(error.message);
+  const insert = (f: Partial<ReturnType<typeof horseFields>>) =>
+    supabase.from("horses").insert({ ...f, owner_id: user.id, slug: makeSlug(fields.name) }).select("id").single();
+  let { data, error } = await insert(fields);
+  if (error && missingClipMyHorseColumn(error.message)) ({ data, error } = await insert(withoutClipMyHorse(fields)));
+  if (error || !data) throw new Error(error?.message ?? "Pferd konnte nicht angelegt werden");
   redirect(`/dashboard/${data.id}?neu=1`);
 }
 
 export async function updateHorse(id: string, fd: FormData) {
   const { supabase } = await requireUser();
-  const { error } = await supabase.from("horses").update(horseFields(fd)).eq("id", id);
+  const fields = horseFields(fd);
+  let { error } = await supabase.from("horses").update(fields).eq("id", id);
+  if (error && missingClipMyHorseColumn(error.message)) {
+    ({ error } = await supabase.from("horses").update(withoutClipMyHorse(fields)).eq("id", id));
+  }
   if (error) throw new Error(error.message);
   revalidatePath(`/dashboard/${id}`);
   redirect(`/dashboard/${id}?gespeichert=1`);
